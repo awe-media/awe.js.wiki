@@ -9,6 +9,9 @@ awe.projections.add({
   geometry: {
     path: 'models/obj/duck.obj'
   },
+  material: {
+    path: 'models/obj/duck.mtl' // optional and only applied if this .mtl if referenced within the .obj
+  },
   position: { x: 0, y: 0, z: 0 },
   rotation: { x: 0, y: 180, z: 0 },
 }, { poi_id: 'duck' });
