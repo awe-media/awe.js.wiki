@@ -6,14 +6,14 @@ If you have any questions or need any other information please contact our [supp
 
 [[_TOC_]]
 
-## How do I create an awe app?
+# How do I create an awe app?
 To get started you can [create a free trial at try.awe.media](https://try.awe.media). This lets you explore what you can create with your own awe app. This will setup your own awe app domain (e.g. `1234abcd.awe.io`), and all the experiences you create will be accessible as pages under this domain (e.g. `https://1234abce.awe.io/my-first-webar-experience`).
 
 Once you've explored your free trial and you're ready to turn it into a real project you can activate your awe app. This will give you control over publishing your awe app (e.g. if you want it to be public for others to view), plus unlock other features so you can add more custom Javascript and CSS, etc. It will also add additional views to your app so you can create up to 5 of [each type of experience](what-types-of-experiences-can-i-create).
 
 Beyond that, you can also purchase more value added features including additional views (e.g. AR images/3D scenes/pages), increase your upload limits, add your own custom domain and add your own custom branding. You can even fully remove all awe branding to create your own white-label experience.
 
-## How do I test and share my awe app?
+# How do I test and share my awe app?
 To share your creation all you need to do is share the web link to your awe app (e.g. `https://1234abcd.awe.io`). You can even deep link directly to a specific experience you have created (e.g. `https://1234abce.awe.io/my-first-webar-experience`). 
 
 All anyone needs to do to try your experience is open this web link in the browser on their computer or in their pocket. No apps to download or install. It works on over 3 Billion web browsers around the world - including iPhones, Androids, Computers and Head Mounted Displays.
@@ -22,12 +22,12 @@ All anyone needs to do to try your experience is open this web link in the brows
 
 If your app is in `public mode`, then when other people access your app they will see the experience you have created without any of the `creator` options.
 
-## How do I add content to my awe app?
+# How do I add content to my awe app?
 If your awe app is in `private mode` then you will need to sign-in on any device you use to view and edit your creation. When you are signed-in you will see your app in the `creator` mode. Using this friendly web UI you can easily upload `images`, `videos` (including alpha/greenscreen videos), `3D objects`, `3D animated clips`, `audio` files and `AR target images` to your awe app. You can do this from your computer, tablet or mobile device and the whole `creator` experience is very similar across all devices.
 
 You can then simply add these media assets to your 3D scenes, lay them out and add actions and interactivity to create rich and immersive experiences.
 
-## What types of experiences can I create
+# What types of experiences can I create
 You can think of your awe app as a single page web app. Under your top level awe app domain (e.g. `https://1234abcd.awe.io`) you can create individual pages. These pages are a combination of HTML content, a 3D scene, additional interactivity and animations, plus AR or VR functionality. We call these combinations `views` as they are what your end users look at and they provide a unique view onto the real world or into a virtual world.
 
 The 3 main types of experience you can create are:
@@ -41,7 +41,7 @@ One of the most powerful features of your awe app is that it makes it easy to se
 
 Stay tuned because we have some exciting new options coming soon!
 
-## Introduction to writing custom code for your awe app
+# Introduction to writing custom code for your awe app
 Now lets look at an overview of the different places where you can add custom Javascript and CSS within your awe app. This will introduce you to the key concepts that make your awe app work.
 
 To get started you'll want to enable console output in your awe app. We have turned this off to reduce overhead and prevent our production awe apps from polluting the browser console. But to interact during development you probably want to turn this on. Copy this line into your Javascript console and hit enter, then reload your page.
@@ -49,14 +49,14 @@ To get started you'll want to enable console output in your awe app. We have tur
 document.cookie="enable_console=1"
 ```
 
-## What are the types of objects in my awe app?
+# What are the types of objects in my awe app?
 Below we outline 17 key Javascript objects you can work with when creating custom code for your awe app. By convention all awe related objects and functions use all lower case with underscores. This makes it easy to differentiate awe related objects and functions from APIs and objects provided by the browser.
 
 Another key part of your awe app is the orange circle that sits in the bottom left hand corner of your window. We call this the awe `doodat`. If you are signed-in as a `creator` then the `doodat` will almost always be there and you can use this to access the different modes and editing tools. 
 
 However, as a `creator` you can choose whether you want your end users to see the `doodat` or not. It does provide a useful UI that lets them easily change mode, etc. But if you want to remove some or all of the awe branding then you can contact our [support team](mailto:support@awe.media) to purchase the ability to hide the `doodat`.
 
-#### awe
+## awe
 The `awe.js` API is made available through the `awe` object in the DOM. `awe.js` was first released in 2012 and was the first Immersive Web Javascript framework released. Since then we have moved the version of `awe.js` that was in this github repository to the `deprecated` branch and the latest version is now available inline as part of your `awe.media` awe app. This latest version includes a wide range of enhancements and new features that are not included in the `deprecated` branch on github. This repos is now focused on providing guides and examples of how to create immersive web-based experiences using `awe.media` based awe apps.
 
 Most of the objects within the `awe` object are based on a type of datastore using the [awe v8 api](/awe-v8-api). This simple and consistent API is along the lines of the database style [CRUD model](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) - but instead it focuses on 8 key verbs.
@@ -93,10 +93,10 @@ projection.update({
 
 The `awe.js` API sits on top of `THREE.js` and makes it easy for you to manage scenes, media objects, interactivity, sensors, device types and more. The guides listed below provide detailed examples of how to use this API where relevant.
 
-#### application
+## application
 Much of the `awe.media` specific functionality is made available through the `application` object in the DOM. This provides some key utilities and also lets you access information about the current `app`, current `view`, configuration and more. The guides listed below provide detailed examples of how to use this API where relevant.
 
-#### apps
+## apps
 Your awe app is represented by an `awe_app` object that is a type of `awe_object`. You can access all the awe `apps` loaded using the `awe.js` API e.g.
 ```
 awe.apps.list();
@@ -108,7 +108,7 @@ application.current_app
 
 Generally it is best to manage the configuration of your `app` through the `awe.media` creator UI. Then you can access this `app` configuration at runtime to make decisions that can dynamically update your experience.
 
-#### capabilities
+## capabilities
 Each device has a specific set of capabilities that allow it to deliver content and interactivity. By detecting the capabilities you device provides `awe` is able to classify the unique interaction and content it can present to you. You can access the capabilities of the current device through the `awe` API e.g.
 ```
 awe.capabilities.list()
@@ -127,7 +127,7 @@ The list of key capabilities that `awe` tests for are:
 - touch (ability to access user input through touch)
 - webgl (ability to access the WebGL API to present 3D scenes)
 
-#### settings
+## settings
 Important values that define how your awe app is configured are stored in the global awe `settings` datastore. You can access this through the `awe` API e.g.
 ```
 awe.settings.list()
@@ -143,7 +143,7 @@ awe.settings.update({
 
 Generally it is best to manage the configuration of your `settings` through your awe app creator UI.
 
-#### scenes
+## scenes
 The 3D part of your experience is represented by an awe `scene`. This lets you load, display and interact with media in a spatial way. Your scenes can be view in the `magic window` model, or what awe calls `view_mode:mono`. Or you can render it for 2 eyes so you can view it in a Head Mounted Display or similar, which awe calls `view_mode:stereo`. Your users can easily switch between `mono` and `stereo` mode in `standard` and `location` based views by selecting the `doodat` and clicking on the `live` or `stereo` icons in the `view control` panel.
 
 You can easily jump between these 2 modes using the `application` API e.g.
@@ -165,7 +165,7 @@ awe.scene()
 You will also find a wide range of useful functions attached to this scene object.
 
 
-#### views
+## views
 Each interactive experience you create has it's own page (e.g. `https://1234abce.awe.io/my-first-webar-experience`). However, this is more than a normal web page - it's an awe `view`. This is a combination of the HTML overlay content, a WebGL based 3D scene that contains interactive objects, actions and animations that bind them all together and custom Javascript and CSS that can extend them to enhance the way the look and behave. These are all then linked together with unique AR and VR functionality to let you create truly immersive web-based experiences.
 
 You can access access your `views` through the `awe.js` API e.g.
@@ -185,7 +185,7 @@ Of course you can do the same sort of thing directly from Javascript using the `
 application.load_view('my-first-webar-experience'); // use any valid view name that exists
 ```
 
-#### assets
+## assets
 Assets represent a collection of media and configuration that can be added into a 3D scene. If you are signed in as a `creator` and are in the object editor mode, then in the bottom right hand corner you'll see an orange tab hanging out from the side of the viewport. This is your media library, and when you upload files here they will be transcoded into various sizes and formats required for all the different browsers and stored as `assets`.
 
 Generally it is best to manage the configuration of your `assets` through the media library in your awe app. Then you can access their configuration at runtime to make decisions that can dynamically update your experience e.g.
@@ -193,7 +193,7 @@ Generally it is best to manage the configuration of your `assets` through the me
 application.current_app.assets
 ```
 
-#### files
+## files
 As mentioned above, each `file` that is uploaded to your media library is transcoded into various sizes and formats and converted into an `asset`. 
 
 These files can be images (png, jpg, static gif, tif, bmp, etc.), video (.mp4, .avi and .mov including alpha/greenscreen videos), static objects (.obj/.mtl/textures files all in a single .zip), animated objects (.fbx files with any external textures in a single .zip) & audio (.mp3, .aiff, etc.).
@@ -206,7 +206,7 @@ var my_files = my_asset.files;
 
 You can access the individual `asset` id's through the media library UI. Just click on the `(i)` button in the bottom right hand corner of the thumbnail of each `asset`.
 
-#### pois
+## pois
 In order to place any object within a 3D scene you need to identify a point in that 3D space. `pois` are objects that represent a `Point Of Interest` and they allow you to attach other objects to them. You can them move these `pois` around by updating their position. All objects attached to these `pois` will then move in a relative way. You can also adjust a `poi's` rotation, scale and visible values to transform or show & hide them and all their children.
 
 You can access `pois` through the `awe` API e.g.
@@ -223,7 +223,7 @@ poi.update({
 ```
 
 
-#### projections
+## projections
 The objects that are projected into your scene that are actually seen by the end users are called `projections`. These use `assets` and their `files` to construct 3D objects. Each `projection` is generally attached to a `poi` as it's parent, however `pois` and `projections` can be dynamically nested arbitrarily.
 
 Through the creator UI we allow you to easily layout and create these structures with an easy to use drag'n'drop interface. However, at runtime you can create and modify these `pois` and `projections` through the `awe` API e.g.
@@ -255,7 +255,7 @@ projection.update({
 });
 ```
 
-#### events
+## events
 When you configure interactivity using the creator UI your awe app will setup a specific `event` object. Depending on the type of object you are adding them to they can be `On load` (e.g. when the object loads), `On select` (e.g. when the object it clicked or tapped), `On play` (e.g. when the media starts playing), etc.
 
 You can access these `events` through the `application` API e.g.
@@ -263,7 +263,7 @@ You can access these `events` through the `application` API e.g.
 application.current_app.events
 ```
 
-#### actions
+## actions
 When you configure interactivity using the creator UI your awe app will setup a specific `action` object. Depending on the type of object you are adding them to they can be `On load` (e.g. when the object loads), `On select` (e.g. when the object it clicked or tapped), etc.
 
 You can access these `actions` through the `application` API e.g.
@@ -271,7 +271,7 @@ You can access these `actions` through the `application` API e.g.
 application.current_app.actions
 ```
 
-#### animations
+## animations
 When you configure `animations` using the creator UI your awe app will setup a specific `animation` object. These animations can be awe based animations or pre-defined 3D clip animations.
 
 You can access these `animations` through the `application` API e.g.
@@ -302,7 +302,7 @@ awe.animations.list()
 ```
 
 
-#### povs
+## povs
 Your view into your 3D scene is created by a virtual camera. In `awe` we call these a `Point Of View` or `pov` for short. These `povs` have a very similar API to `pois` and `projections` and can be moved around and rotated in a very similar way. But be aware that specific `view` types on specific device types may override or manage the position and configuration of your `pov` automatically. For example, in AR it is important for the position and orientation of the `pov` to be closely matched to the position and orientation, etc. of the real world camera that's providing the video stream seen in the background of the scene. If you alter this then the illusion created by AR may be broken or diminished.
 
 You can access `povs` through the `awe` API e.g.
@@ -315,7 +315,7 @@ Or you can access the default or primary `pov` directly through the `awe` API e.
 awe.pov()
 ```
 
-#### video streams
+## video streams
 In order to create the illusion of see-thru AR, we will often present a video stream from the devices camera in the background of the scene. And many devices have more than one camera so it is possible to setup more than one stream. You can access these streams through the `awe` API e.g.
 ```
 awe.video_streams.list()
@@ -338,7 +338,7 @@ Or alternatively, you can switch back to VR/360° mode using the `application` A
 application.show_vr()
 ```
 
-#### plugins
+## plugins
 There is a standard format for extending the `awe` API which is based on a `plugin` model. Your awe app comes with several standard plugins already loaded including one for detecting object interactions, one for handling mobile based gyro driven scene, one for QR code detection and one for image based natural feature tracking. You can access the `plugins` through the `awe` API e.g.
 ```
 awe.plugins.list()
