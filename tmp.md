@@ -41,6 +41,16 @@ One of the most powerful features of your awe app is that it makes it easy to se
 
 Stay tuned because we have some exciting new options coming soon!
 
+# Are there any quick keys in the creator UI
+If you are signed-in as a `creator` on your computer browser you can use the following quick keys.
+
+- O for object editor
+- B for background (only available in standard views)
+- T for target image (only available in image views)
+- L for live preview
+- S for scan (only available in image views)
+
+
 # Introduction to writing custom code for your awe app
 Now lets look at an overview of the different places where you can add custom Javascript and CSS within your awe app. This will introduce you to the key concepts that make your awe app work.
 
