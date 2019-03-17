@@ -1,1 +1,1 @@
-Welcome to awe.js - to get started right now you can setup a free app at https://awe.media and we'll take care of all the dependencies, capability and device detection for you - then see the other pages in this wiki for more information about how the awe.js api works.
+Welcome to awe.js - see our introduction at https://github.com/awe-media/awe.js and to get started right now you can setup a free app at https://awe.media and we'll take care of all the dependencies, capability and device detection for you.
