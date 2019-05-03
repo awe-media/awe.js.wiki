@@ -11,11 +11,11 @@ Once you upload an image to your media library you can click on the (i) button t
 ```
 // NOTE: This is a temporary helper function you can add via your web console
 //       This is not intended to be permanently added to your awe app
-function make_img_tag(asset_id) {
+function make_file_url(asset_id) {
   var asset = application.current_app.assets[asset_id];
   if (asset) {
     var last_updated = application.current_app.assets[asset_id].last_updated.replace(/\D/g,'');
-    return '<img src="/files/assets/'+asset_id+'-'+last_updated+'/texture1.png" />';
+    return '/file/assets/'+asset_id+'-'+last_updated+'/texture1.png';
   } else {
     console.log("asset id:"+asset_id+" does not exist");
   }
@@ -28,15 +28,15 @@ Now you're ready to start uploading/editing
 - Enter the text below into the javascript console updating it to use the asset id you copied above, then hit enter
 
 ```
-make_img_tag(12345)
+make_file_url(12345)
 ```
 - You will see some text like this output
 
 ```
-/files/assets/12345-201903120049259536300/texture1.png
+/file/assets/12345-201903120049259536300/texture1.png
 ```
 - Copy this URL path and us it in the img tag you enter into the text panel of your Display Hint (or similar).
 
 ```
-<img src="/files/assets/12345-201903120049259536300/texture1.png" />
+<img src="/file/assets/12345-201903120049259536300/texture1.png" />
 ```
