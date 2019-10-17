@@ -8,6 +8,8 @@ var video_playing;
 var timeout = 300;
 var inline_player;
 function play_video_asset(asset_id) {
+  var nftp = awe.plugins.view('nft');
+  if (nftp && nftp.is_running()) { nftp.is_running(false); }
   var asset = application.get_app_asset(asset_id);
   if (!asset) { return; }
   if (!inline_player) {
@@ -30,6 +32,8 @@ function play_video_asset(asset_id) {
 }
 function close_video(e){
   if (video_playing) {
+    var nftp = awe.plugins.view('nft');
+    if (nftp && !nftp.is_running()) { nftp.is_running(true); }
     video_playing.parentNode.classList.remove('visible');
     video_playing.pause();
     video_playing = null;
@@ -92,6 +96,10 @@ Now when users tap or click on the object in your scene (e.g. your projection) y
 ## In scene video interactions
 By default your users can toggle the `play()` and `pause()` state of your in-scene videos by clicking or tapping on them. You can control in-scene video playback settings by selecting the video object in the editor then selecting `...` and selecting `Video settings`. You'll see an option called `Toggle play/pause on select`. You can turn this on/off here.
 
-If you want the video to play fullscreen when the user taps on the in-scene video then we'd recommend turning `Toggle play/pause on select` off so it doesn't fight with the custom script Action you've just added.
+If you want the video to play fullscreen when the user taps on the in-scene video then we'd recommend turning `Toggle play/pause on select` off so it doesn't fight with the custom script Action you've just added. You may also want to use custom code to pause the video too so add this line above the `.play_video_asset()` call.
+```
+awe.projections.view(projection_id).pause_video_texture(); // projection_id is automatically pre-populated in Actions
+play_video_asset(ASSET_ID);
+```
 
 If you want the user to still be able to tap the in-scene video to pause/play then we'd recommend leaving `Toggle play/pause on select` turned on and adding another image object (e.g. a fullscreen button) that sits over or near the video within the scene and putting the `play_video_asset()` custom script Action on that.
