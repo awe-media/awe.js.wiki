@@ -109,6 +109,11 @@ And if you want to remove this/these listeners then you can use this helpful fun
 awe.util.remove_events_listener (event_names, callback);
 ```
 
+## awe.states
+You can also access the number of times a specific state event has been fired and see the last event object that was generated through the `awe.states` object. 
+- awe.states[event_name].count // the number of times this event has been fired
+- awe.states[event_name].event // the last event object that was generated
+
 ## awe.valid_states
 So what are the valid set of state events that your awe app can fire? Here's the list that you can also access via the `awe.valid_states` object.
 - `awe_initialising` - your awe app has started setting itself up (once per app load)
