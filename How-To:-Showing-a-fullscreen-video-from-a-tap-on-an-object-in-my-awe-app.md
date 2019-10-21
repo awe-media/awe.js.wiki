@@ -8,8 +8,10 @@ var video_playing;
 var timeout = 300;
 var inline_player;
 function play_video_asset(asset_id) {
-  var nftp = awe.plugins.view('nft');
-  if (nftp && nftp.is_running()) { nftp.is_running(false); }
+  if (application.current_view.position_type == 'vision' && application.get_current_state() == 'live') {
+    var nftp = awe.plugins.view('nft');
+    if (nftp && nftp.is_running()) { nftp.is_running(false); }
+  }
   var asset = application.get_app_asset(asset_id);
   if (!asset) { return; }
   if (!inline_player) {
@@ -32,8 +34,10 @@ function play_video_asset(asset_id) {
 }
 function close_video(e){
   if (video_playing) {
-    var nftp = awe.plugins.view('nft');
-    if (nftp && !nftp.is_running()) { nftp.is_running(true); }
+    if (application.current_view.position_type == 'vision' && application.get_current_state() == 'live') {
+      var nftp = awe.plugins.view('nft');
+      if (nftp && !nftp.is_running()) { nftp.is_running(true); }
+    }
     video_playing.parentNode.classList.remove('visible');
     video_playing.pause();
     video_playing = null;
