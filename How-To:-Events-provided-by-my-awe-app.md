@@ -127,7 +127,7 @@ So what are the valid set of state events that your awe app can fire? Here's the
 - `app_css_loaded` - your `/settings/custom_code` css has loaded (once per app load)
 - `scene_ready` - the `awe.scene()` is now setup (once per app load)
 - `scene_load_started` - the content of your scene has started loading (once per view load)
-- `scene_loaded` - the content of your scene has loaded (once per view load)
+- `scene_loaded` - the structure of your scene has loaded (once per view load - excludes projections)
 - `view_loaded` - the combined 3D scene and HTML content have loaded (once per view load)
 - `all_projections_loaded` - all the 3D objects in your scene have loaded (once per view load)
 - `view_unloaded` - the scene you were viewing has unloaded (once when you change views)
@@ -141,9 +141,9 @@ So what are the valid set of state events that your awe app can fire? Here's the
 - `cookies_disabled` - this browser has cookies disabled (once per app load if required)
 
 ## other useful events
-- `tracking_state_changed` - tracking has started or stopped (every time the tracking state changes in an image view)
+- `tracking_state_changed` - tracking has started or stopped (every time the tracking state changes in an image view - `event.detail` contains a `true` of `false` to show the new state)
 - `tracking_lost_modal_shown` - a target image has not been found for a pre-defined time (generally 5 seconds - this time can be altered and this modal can be disabled)
-- `object_clicked` - the user has interacted with an object in the scene (every time the user interacts with an object)
+- `object_clicked` - the user has interacted with an object in the scene (every time the user interacts with an object - when objects overlap only the closest object is clicked - invisible objects can not be clicked)
 - `scene_clicked` - the user has interacted with the scene where there is no object (every time the user interacts with the scene background)
 - `infopanel_opened` - an information panel has been presented to the user (every time an infopanel is opened)
 - `infopanel_closed` - an information panel has closed (every time an infopanel is closed)
