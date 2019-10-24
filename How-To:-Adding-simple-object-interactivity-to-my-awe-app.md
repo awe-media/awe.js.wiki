@@ -46,3 +46,5 @@ function handle_tracking_state_changed(e) {
 Now you can load this view again, and once your digital content is shown over your target image try swiping your finger (or dragging your mouse) from side-to-side. When you do this you'll see that the object you added your custom script to will spin based on your gesture movement.
 
 Easy isn't it!
+
+The tricky part is working out how you want this to fit into your overall interaction design for the experience you are creating and how you let your users know to interact like this. You may like to also checkout our guide to  [Adding HTML content to your awe app](https://github.com/awe-media/awe.js/wiki/How-To:-Adding-HTML-content-to-my-awe-app) to add an overlay message or similar. The design options are endless, and because it's all based on Javascript, HTML and CSS you can do almost anything you want.
