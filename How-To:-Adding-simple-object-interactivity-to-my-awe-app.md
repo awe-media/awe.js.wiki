@@ -1,5 +1,5 @@
 # Adding simple object interactivity to my awe app
-It's easy to add rich interactivity to the objects in your 3D scenes using the web editor UI. But the awe.js API also gives you the power to add powerful interactivity through custom Javascript. This guide gives you a simple example of how to get started.
+It's easy to add rich interactivity to the objects in your 3D scenes using the web editor UI. But the awe.js API also gives you the power to add interactivity through custom Javascript. This guide gives you a simple example of how to get started.
 
 ## Let your users spin an object in an image based WebAR scene by swiping
 To follow this example first [add an object to an image based WebAR scene](https://awe.media/support/creating-image-based-augmented-reality-experiences). Now your users can scan your target image with their device and see your digital content projected over the top of it. And they can see your content from all sorts of angles by moving their device around relative to the target image.
