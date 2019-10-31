@@ -6,7 +6,7 @@ Once you upload an image to your media library you can click on the (i) button t
 # get_asset_file_url()
 
 ```
-var url = awe.util.get_asset_file_url(asset_id, file_type, url_type, fallback_to_original);
+var url = awe.util.get_asset_file_url(asset_id, file_type, url_type, fallback);
 if (url) {
   // you now have a URL for this file_type related to this asset_id
 } else {
@@ -18,7 +18,7 @@ This function accepts an `asset_id` and optional extras and if possible it retur
 
 If transcoding has not been completed yet then this function will return undefined. 
 
-If the `file_type` requested is not available then this function will return undefined (NOTE: See the optional `fallback_to_original` below).
+If the `file_type` requested is not available then this function will return undefined (NOTE: See the optional `fallback` below).
 
 ## asset_id
 `asset_id` is an integer. You can get this by clicking or tapping on the `(i)` icon on the thumbnail of your asset in the media library.
@@ -27,21 +27,21 @@ If the `file_type` requested is not available then this function will return und
 `file_type` is an optional string and the supported file types depend on the asset type.
 
 #### poster_image
-- original
+- original // default fallback
 - thumbnail
 - preview
 - ld
-- sd
+- sd // final fallback
 - hd
 - xd
 - smallest
 - largest
 
 #### poster_video
-- original
+- original // default fallback
 - thumbnail
 - preview
-- default
+- default // final fallback
 - ld
 - sd
 - hd
@@ -50,23 +50,24 @@ If the `file_type` requested is not available then this function will return und
 - largest
 
 #### panosphere_image
-- original
+- original // default fallback
 - thumbnail
 - preview
 - base (greyscale)
 - ld
-- sd
+- sd // final fallback
 - hd
 - xd
 - smallest
 - largest
 
 #### panosphere_video
+- original // default fallback
 - thumbnail
 - preview
 - original
 - ld
-- sd
+- sd // final fallback
 - hd
 - xd
 - smallest
@@ -74,38 +75,26 @@ If the `file_type` requested is not available then this function will return und
 
 #### model_obj
 - original
-- model
+- model // final fallback
 - material
 
 #### animated_model_fbx
 - original
-- model
+- model // final fallback
 
 #### sound_obj / action_sound / background_sound
 - original
-- audio
-
-#### shape_box / shape_ball / shape_tube / shape_pyramid / shape_diamond / shape_donut
-- original
-- thumbnail
-- preview
-- ld
-- sd
-- hd
-- xd
+- audio // final fallback
 
 #### target_image
 - original
 - thumbnail
-- default
-
-#### app_image
-- original
+- default // final fallback
 
 #### favicon
 - original
 - 16x16
-- 32x32
+- 32x32 // final fallback
 - android-96x96
 - android-192x192
 - apple-57x57
@@ -125,7 +114,7 @@ If `url_type` is set to `app` then you get back a URL that is relative to your a
 
 However, if you use `app` URLs for videos and then try to use this redirected video within your 3D scene you may find iOS refuses to render this as a texture and throws a `SecurityError` warning. This is an iOS bug from 2012 and seems unlikely to be fixed.
 
-## fallback_to_original 
-`fallback_to_original` is an optional boolean flag that defaults to `true`. If `true` and the `file_type` you request is not available then the original file uploaded for this asset will be returned if that is available. 
+## fallback
+`fallback` is an optional string that defaults to `original`. If it's defined and the `file_type` you request is not available then the `fallback` type of file for this asset will be returned if that is available. Otherwise it will return the `final fallback` for this `file_type` (see comments for file types above).
 
 Please see the console warnings for various `file_types` as they may or may not be usable within the browser (e.g. 3D models originally uploaded as `.zip` files).
