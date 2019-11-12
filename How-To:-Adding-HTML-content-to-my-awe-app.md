@@ -27,6 +27,20 @@ el.onclick = function() { alert('say hello'); }; // add some interactivity
 document.getElementById('project_html').appendChild(el); 
 ```
 
+Then you can add some CSS styles to make your HTML content display as you like.
+```
+#my_div {
+  background: #FFFFFF;
+  position: fixed;
+  width: 25%;
+  height: 25%;
+  top: 10px;
+  left: 10px;
+  pointer-events: all; /* NOTE: You need to add this if you want user gestures like taps/clicks to be recognized */
+}
+```
+Please see the note about `pointer-events`.
+
 ## Page type views
 You can also create HTML `page` views that you can link to like any of the other view types (e.g. `standard`, `image`, `location` and `page`). When you're in the view editor click on the view list menu in the top bar and select `Create a new view` and then `Page`.
 
