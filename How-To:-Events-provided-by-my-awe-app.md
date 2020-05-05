@@ -119,7 +119,8 @@ So what are the valid set of state events that your awe app can fire? Here's the
 - `awe_initialising` - your awe app has started setting itself up (once per app load)
 - `awe_installing` - your awe app has started loading the resources it needs (once per app load)
 - `awe_ready` - the base `awe` object and it's libraries are ready (once per app load)
-- `application_ready` - the `application` object is ready (once per app load)
+- `application_base_ready` - the base level `application` object is ready so you can now extend it if required (once per app load)
+- `application_ready` - the `application` object is now completely setup (once per app load)
 - `ready` - the whole awe app has now loaded (once per app load)
 - `awe_js_loaded` - the awe javascript content has loaded (once per app load)
 - `awe_css_loaded` - the awe css content has loaded (once per app load)
@@ -166,6 +167,7 @@ Here's the general event flows for the common scenarios when you load or navigat
 ### Loading an image view
 - awe_initialising
 - awe_installing
+- application_base_ready
 - awe_js_loaded
 - awe_css_loaded
 - awe_ready
@@ -185,6 +187,7 @@ Here's the general event flows for the common scenarios when you load or navigat
 ### Loading a pano view
 - awe_initialising
 - awe_installing
+- application_base_ready
 - awe_css_loaded
 - awe_js_loaded
 - awe_ready
@@ -201,6 +204,7 @@ Here's the general event flows for the common scenarios when you load or navigat
 ### Loading a geo view
 - awe_initialising
 - awe_installing
+- application_base_ready
 - awe_css_loaded
 - awe_js_loaded
 - awe_ready
@@ -222,6 +226,7 @@ NOTE: Order of events below `scene_load_started` is not guaranteed
 - awe_initialising
 - less_ready
 - awe_installing
+- application_base_ready
 - awe_css_loaded
 - awe_js_loaded
 - awe_ready
@@ -236,6 +241,7 @@ NOTE: Order of events below `scene_load_started` is not guaranteed
 - awe_initialising
 - less_ready
 - awe_installing
+- application_base_ready
 - awe_css_loaded
 - awe_js_loaded
 - awe_ready
