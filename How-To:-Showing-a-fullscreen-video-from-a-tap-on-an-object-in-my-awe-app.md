@@ -20,7 +20,7 @@ function play_video_asset(asset_id) {
     inline_player.classList.add('custom-inline-player');
     document.getElementById('project_html').appendChild(inline_player);
   }
-  var video_url = awe.util.get_asset_file_url(asset_id, 'sd');
+  var video_url = awe.util.get_asset_file_url(asset_id, 'hd');
   inline_player.innerHTML = '<a href="javascript:void(0)" class="close_btn" onclick="close_video()"></a><video webkit-playsinline playsinline controls="" crossorigin="anonymous" id="video_'+asset_id+'" class="custom-inline-video" src="'+video_url+'"></video>';
   var video = document.getElementById('video_'+asset_id);
   if (video) {
