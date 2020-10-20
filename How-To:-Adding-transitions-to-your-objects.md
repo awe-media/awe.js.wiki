@@ -47,7 +47,6 @@ NOTE: You need to replace the `ALPHA_IMAGE_ASSET_ID` with the `asset id` you cop
     m.transparent = true;
     m.side = THREE.DoubleSide;
     m.alphaMap = new THREE.CanvasTexture(canvas);
-    m.needsUpdate = true;
   }
 
   // function to handle a step in the animation
