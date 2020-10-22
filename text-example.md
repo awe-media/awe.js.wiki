@@ -3,15 +3,19 @@ To setup a text object you need to make sure you have a valid [typface.js](http:
 Then add a geometry block similar to that outlined below.
 
 ```
-"geometry" : {
-   "font_url" : "optimer_bold.typeface.js",   /// REQUIRED - currently must be .js not .json
-   "parameters" : {
+awe.projections.add({
+  id: "MY_PROJECTION_ID",
+  "geometry" : {
+    "shape" : "text", 
+    "text" : "awe.media", // put your text here
+    "font_url" : "optimer_bold.typeface.js",   // REQUIRED - see http://gero3.github.io/facetype.js/
+    "parameters" : {
       "height" : "10", // depth of the extruded text
       "size" : "80"
-   },
-   "shape" : "text", 
-   "text" : "awe.media", // put your text here
-},
-"material" : { ... },
-"texture" : { ... }
+    },
+  },
+  "material" : { ... },
+  "texture" : { ... },
+  "visible" : true, // ensure that this projection is visible
+},{ poi_id: "poi_1" });
 ```
