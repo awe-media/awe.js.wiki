@@ -17,5 +17,5 @@ awe.projections.add({
   "material" : { ... },
   "texture" : { ... },
   "visible" : true, // ensure that this projection is visible
-},{ poi_id: "poi_1" });
+},{ poi_id: "MY_POI_ID" });
 ```
