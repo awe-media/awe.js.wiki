@@ -32,8 +32,6 @@ If the `file_type` requested is not available then this function will return und
 - preview
 - ld
 - sd // final fallback
-- hd
-- xd
 - smallest
 - largest
 
@@ -44,8 +42,6 @@ If the `file_type` requested is not available then this function will return und
 - default // final fallback
 - ld
 - sd
-- hd
-- xd
 - smallest
 - largest
 
