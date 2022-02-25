@@ -25,9 +25,9 @@ function play_video_asset(asset_id) {
   var video = document.getElementById('video_'+asset_id);
   if (video) {
     video.parentNode.classList.add('visible');
-    video.play();
     video_playing = video;
     video.addEventListener('ended', close_video);
+    video.play();
   } else {
     alert('no video element with id', id)
   }
