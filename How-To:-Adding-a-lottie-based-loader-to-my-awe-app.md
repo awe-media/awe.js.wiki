@@ -16,6 +16,11 @@ Now copy and paste this HTML snippet into the HTML panel.
 </div>
 ```
 
+Note that you may also want to add a loop option (e.g. add `loop` after `autoplay`).
+```
+<lottie-player id="lottie_loader" mode="normal" autoplay loop></lottie-player>
+```
+
 ## Creating the JS for your custom loader
 Next copy and paste this JS snippet into the JS panel. Replace the `/* paste your lottie json here */` section with the JSON for your lottie animation.
 ```
@@ -74,7 +79,7 @@ Next copy and paste this CSS into the CSS panel. You can adjust the styles to po
   top: 0;
   left: 0;
   width: 100vw;
-  left: 100vw;
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
