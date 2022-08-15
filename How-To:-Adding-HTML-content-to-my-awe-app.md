@@ -19,7 +19,7 @@ You can then use your custom Javascript code to inject additional DOM elements (
 ```
 var el = document.createElement('div'); // create a new element
 el.id = 'my_div'; // link it to a CSS style
-el.inerHTML = 'hello world'; // you can xhr or fetch external content here
+el.innerHTML = 'hello world'; // you can xhr or fetch external content here
 el.onclick = function() { alert('say hello'); }; // add some interactivity
 
 // add your element into the DOM using appendChild on the project_html div 
